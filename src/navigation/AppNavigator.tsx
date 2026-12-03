@@ -6,6 +6,7 @@ import { useTheme } from '../context/ThemeContext';
 import CityDetailScreen from '../screens/CityDetailScreen';
 import JournalFormScreen from '../screens/JournalFormScreen';
 import PlanCreateScreen from '../screens/PlanCreateScreen';
+import PlanDetailScreen from '../screens/PlanDetailScreen';
 import TabNavigator from './TabNavigator';
 import type { RootStackParamList } from './types';
 
@@ -20,6 +21,7 @@ function MainStack() {
       <Stack.Screen name="Tabs" component={TabNavigator} options={{ headerShown: false }} />
       <Stack.Screen name="CityDetail" component={CityDetailScreen} options={{ title: 'Şehir' }} />
       <Stack.Screen name="PlanCreate" component={PlanCreateScreen} options={{ title: 'Plan oluştur' }} />
+      <Stack.Screen name="PlanDetail" component={PlanDetailScreen} options={{ title: 'Gezi planı' }} />
       <Stack.Screen name="JournalForm" component={JournalFormScreen} options={{ title: 'Günlük notu' }} />
     </Stack.Navigator>
   );
