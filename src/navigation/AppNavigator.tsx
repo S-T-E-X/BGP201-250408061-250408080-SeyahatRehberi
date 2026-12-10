@@ -4,6 +4,7 @@ import { useMemo } from 'react';
 import { DataProvider } from '../context/DataContext';
 import { useTheme } from '../context/ThemeContext';
 import CityDetailScreen from '../screens/CityDetailScreen';
+import JournalDetailScreen from '../screens/JournalDetailScreen';
 import JournalFormScreen from '../screens/JournalFormScreen';
 import PlanCreateScreen from '../screens/PlanCreateScreen';
 import PlanDetailScreen from '../screens/PlanDetailScreen';
@@ -23,6 +24,7 @@ function MainStack() {
       <Stack.Screen name="PlanCreate" component={PlanCreateScreen} options={{ title: 'Plan oluştur' }} />
       <Stack.Screen name="PlanDetail" component={PlanDetailScreen} options={{ title: 'Gezi planı' }} />
       <Stack.Screen name="JournalForm" component={JournalFormScreen} options={{ title: 'Günlük notu' }} />
+      <Stack.Screen name="JournalDetail" component={JournalDetailScreen} options={{ title: 'Günlük' }} />
     </Stack.Navigator>
   );
 }
