@@ -3,6 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import type { IconName } from '../constants/weather';
 import HomeScreen from '../screens/HomeScreen';
 import JournalScreen from '../screens/JournalScreen';
+import ProfileScreen from '../screens/ProfileScreen';
 import TripsScreen from '../screens/TripsScreen';
 import type { TabParamList } from './types';
 
@@ -28,6 +29,7 @@ export default function TabNavigator() {
       <Tab.Screen name="Home" component={HomeScreen} options={{ title: 'Keşfet' }} />
       <Tab.Screen name="Trips" component={TripsScreen} options={{ title: 'Planlarım' }} />
       <Tab.Screen name="Journal" component={JournalScreen} options={{ title: 'Günlük' }} />
+      <Tab.Screen name="Profile" component={ProfileScreen} options={{ title: 'Profil' }} />
     </Tab.Navigator>
   );
 }

@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { collection, deleteDoc, doc, getDocs, setDoc, updateDoc, type DocumentData, type UpdateData } from 'firebase/firestore';
 import type { Album, JournalEntry, Photo, Trip } from '../types';
+import { firebase } from './firebase';
 
 export interface StoredItem {
   id: string;
@@ -14,9 +16,37 @@ export interface Store<T extends StoredItem> {
   remove: (uid: string, id: string) => Promise<void>;
 }
 
+const TIMEOUT_MS = 12000;
+
+/** Firestore çevrimdışıyken yazma işlemi hiç bitmediği için süre sınırı konur */
+export function withTimeout<T>(task: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('Sunucuya ulaşılamadı. Bağlantını kontrol et.')), TIMEOUT_MS);
+  });
+  return Promise.race([task, limit]).finally(() => clearTimeout(timer));
+}
+
 const newestFirst = (a: StoredItem, b: StoredItem) => b.createdAt - a.createdAt;
 
-/** Veriler yalnızca cihazda, AsyncStorage'da tutulur */
+/** Veriler Firestore'da users/{uid}/{name} altında tutulur */
+function createFirestoreStore<T extends StoredItem>(name: string): Store<T> {
+  const items = (uid: string) => {
+    if (!firebase) throw new Error('Firebase ayarlı değil.');
+    return collection(firebase.db, 'users', uid, name);
+  };
+  return {
+    list: async (uid) => {
+      const snapshot = await withTimeout(getDocs(items(uid)));
+      return snapshot.docs.map((item) => item.data() as T).sort(newestFirst);
+    },
+    add: (uid, item) => withTimeout(setDoc(doc(items(uid), item.id), { ...item })),
+    update: (uid, id, changes) => withTimeout(updateDoc(doc(items(uid), id), { ...changes } as UpdateData<DocumentData>)),
+    remove: (uid, id) => withTimeout(deleteDoc(doc(items(uid), id))),
+  };
+}
+
+/** Demo modu: veriler yalnızca cihazda, AsyncStorage'da tutulur */
 export function createLocalStore<T extends StoredItem>(name: string): Store<T> {
   const keyOf = (uid: string) => `${name}-${uid}`;
   const read = async (uid: string): Promise<T[]> => {
@@ -41,7 +71,11 @@ export function createLocalStore<T extends StoredItem>(name: string): Store<T> {
   };
 }
 
-export const tripStore = createLocalStore<Trip>('trips');
-export const journalStore = createLocalStore<JournalEntry>('journal');
-export const albumStore = createLocalStore<Album>('albums');
-export const photoStore = createLocalStore<Photo>('photos');
+function createStore<T extends StoredItem>(name: string): Store<T> {
+  return firebase ? createFirestoreStore<T>(name) : createLocalStore<T>(name);
+}
+
+export const tripStore = createStore<Trip>('trips');
+export const journalStore = createStore<JournalEntry>('journal');
+export const albumStore = createStore<Album>('albums');
+export const photoStore = createStore<Photo>('photos');

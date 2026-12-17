@@ -42,3 +42,5 @@ yarn-error.*
 
 # ortam değişkenleri (Firebase anahtarları)
 .env
+.firebase/
+firebase-debug*.log
