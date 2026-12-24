@@ -1,6 +1,7 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import type { IconName } from '../constants/weather';
+import GalleryScreen from '../screens/GalleryScreen';
 import HomeScreen from '../screens/HomeScreen';
 import JournalScreen from '../screens/JournalScreen';
 import ProfileScreen from '../screens/ProfileScreen';
@@ -29,6 +30,7 @@ export default function TabNavigator() {
       <Tab.Screen name="Home" component={HomeScreen} options={{ title: 'Keşfet' }} />
       <Tab.Screen name="Trips" component={TripsScreen} options={{ title: 'Planlarım' }} />
       <Tab.Screen name="Journal" component={JournalScreen} options={{ title: 'Günlük' }} />
+      <Tab.Screen name="Gallery" component={GalleryScreen} options={{ title: 'Galeri' }} />
       <Tab.Screen name="Profile" component={ProfileScreen} options={{ title: 'Profil' }} />
     </Tab.Navigator>
   );

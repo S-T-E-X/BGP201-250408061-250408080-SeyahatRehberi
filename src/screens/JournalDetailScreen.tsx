@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Text, View } from 'react-native';
 import CustomButton from '../components/CustomButton';
 import FormScreen from '../components/FormScreen';
+import PhotoThumb from '../components/PhotoThumb';
 import StateView from '../components/StateView';
 import { getCity } from '../constants/cities';
 import { FONT_SIZE, FONT_WEIGHT, SPACING } from '../constants/theme';
@@ -13,13 +14,13 @@ import { formatDate } from '../utils/date';
 
 export default function JournalDetailScreen({ navigation, route }: RootScreenProps<'JournalDetail'>) {
   const styles = useStyles();
-  const { journal } = useData();
+  const { journal, photos } = useData();
   const [deleting, setDeleting] = useState(false);
   const entry = journal.items.find((item) => item.id === route.params.entryId);
   if (!entry) return <StateView icon="notebook-remove-outline" title="Not bulunamadı" />;
 
   const handleDelete = async () => {
-    if (!(await confirmAction('Not silinsin mi?', 'Not kalıcı olarak silinecek.', 'Sil'))) return;
+    if (!(await confirmAction('Not silinsin mi?', 'Not kalıcı olarak silinecek. Fotoğrafların galeride kalır.', 'Sil'))) return;
     setDeleting(true);
     try {
       await journal.remove(entry.id);
@@ -38,6 +39,18 @@ export default function JournalDetailScreen({ navigation, route }: RootScreenPro
         <Text style={styles.title}>{entry.title}</Text>
       </View>
       <Text style={styles.text}>{entry.text}</Text>
+      <View style={styles.photos}>
+        {photos.items
+          .filter((photo) => entry.photoIds.includes(photo.id))
+          .map((photo) => (
+            <PhotoThumb
+              key={photo.id}
+              photo={photo}
+              style={styles.photo}
+              onPress={() => navigation.navigate('PhotoDetail', { photoId: photo.id })}
+            />
+          ))}
+      </View>
       <CustomButton
         label="Düzenle"
         icon="pencil-outline"
@@ -54,4 +67,6 @@ const useStyles = createStyles((colors) => ({
   meta: { fontSize: FONT_SIZE.sm, fontWeight: FONT_WEIGHT.medium, color: colors.primary },
   title: { fontSize: FONT_SIZE.xxl, fontWeight: FONT_WEIGHT.bold, color: colors.text },
   text: { fontSize: FONT_SIZE.md, lineHeight: FONT_SIZE.md * 1.6, color: colors.text },
+  photos: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACING.sm },
+  photo: { width: '48%' },
 }));

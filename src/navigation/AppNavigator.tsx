@@ -9,6 +9,7 @@ import CityDetailScreen from '../screens/CityDetailScreen';
 import JournalDetailScreen from '../screens/JournalDetailScreen';
 import JournalFormScreen from '../screens/JournalFormScreen';
 import LoginScreen from '../screens/LoginScreen';
+import PhotoDetailScreen from '../screens/PhotoDetailScreen';
 import PlaceDetailScreen from '../screens/PlaceDetailScreen';
 import PlanCreateScreen from '../screens/PlanCreateScreen';
 import PlanDetailScreen from '../screens/PlanDetailScreen';
@@ -37,6 +38,7 @@ function MainStack() {
       <Stack.Screen name="PlanDetail" component={PlanDetailScreen} options={{ title: 'Gezi planı' }} />
       <Stack.Screen name="JournalForm" component={JournalFormScreen} options={{ title: 'Günlük notu' }} />
       <Stack.Screen name="JournalDetail" component={JournalDetailScreen} options={{ title: 'Günlük' }} />
+      <Stack.Screen name="PhotoDetail" component={PhotoDetailScreen} options={{ title: 'Fotoğraf' }} />
     </Stack.Navigator>
   );
 }
